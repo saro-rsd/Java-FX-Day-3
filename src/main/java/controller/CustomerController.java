@@ -2,10 +2,13 @@ package controller;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import module.CustomerModel;
 
 import javax.xml.transform.Result;
@@ -54,21 +57,28 @@ public class CustomerController {
 
     @FXML
     void btnReloadOnAction(ActionEvent event) {
+        colCustormerId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colCustormerName.setCellValueFactory(new PropertyValueFactory<>("name"));
+        colCustomerCity.setCellValueFactory(new PropertyValueFactory<>("city"));
+        colCustomerSalary.setCellValueFactory(new PropertyValueFactory<>("salary"));
+
         try {
-            Connection connection = DriverManager.getConnection("jdbc:mysql//localhost:3306/ThogKade", "root", "12345");
+
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/ThogKade" ,"root","12345");
             ResultSet resultSet = connection.createStatement().executeQuery("select * from customer");
-            ArrayList <CustomerModel> customerList = new ArrayList();
+            ArrayList <CustomerModel> customerList = new ArrayList <>();
 
             while (resultSet.next()) {
                 customerList.add(
                         new CustomerModel(
-                                resultSet.getString("id"),
-                                resultSet.getString("name"),
-                                resultSet.getString("city"),
-                                resultSet.getDouble("salary")
+                                resultSet.getString(1),
+                                resultSet.getString(2),
+                                resultSet.getString(3),
+                                resultSet.getDouble(4)
                         )
                 );
             }
+            tblCustomerView.setItems(FXCollections.observableArrayList(customerList));
 
         } catch (SQLException e) {
             throw new RuntimeException(e);

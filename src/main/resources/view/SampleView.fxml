@@ -48,8 +48,8 @@
       </JFXButton>
       <TableView fx:id="tblCustomerView" layoutX="27.0" layoutY="257.0" prefHeight="268.0" prefWidth="841.0" style="-fx-background-color: #bacce6;" stylesheets="@../css/style.css">
         <columns>
-          <TableColumn fx:id="colCustormerId" prefWidth="75.0" text="Customer_Id" />
-          <TableColumn fx:id="colCustormerName" prefWidth="75.0" text="Customer_Name" />
+          <TableColumn fx:id="colCustomerId" prefWidth="75.0" text="Customer_Id" />
+          <TableColumn fx:id="colCustomerName" prefWidth="75.0" text="Customer_Name" />
             <TableColumn fx:id="colCustomerCity" prefWidth="75.0" text="City" />
             <TableColumn fx:id="colCustomerSalary" editable="false" prefWidth="75.0" text="Salary" />
         </columns>
