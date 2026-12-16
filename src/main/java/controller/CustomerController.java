@@ -7,6 +7,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
+import javax.xml.transform.Result;
+import java.sql.*;
+
 public class CustomerController {
 
     @FXML
@@ -49,7 +52,13 @@ public class CustomerController {
 
     @FXML
     void btnReloadOnAction(ActionEvent event) {
+        try {
+            Connection connection = DriverManager.getConnection("jdbc:mysql//localhost:3306/ThogKade", "root", "12345");
+            ResultSet resultSet = connection.createStatement().executeQuery("select * from customer");
 
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }
