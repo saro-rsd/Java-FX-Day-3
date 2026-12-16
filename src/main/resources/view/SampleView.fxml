@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="665.0" prefWidth="895.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SampleController">
+   <children>
+      <JFXTextField layoutX="19.0" layoutY="107.0" prefHeight="39.0" prefWidth="196.0" promptText="custormer _d" />
+      <JFXTextField layoutX="229.0" layoutY="108.0" prefHeight="39.0" prefWidth="196.0" promptText="custormer_name" />
+      <JFXTextField layoutX="453.0" layoutY="110.0" prefHeight="39.0" prefWidth="196.0" promptText="city" />
+      <JFXTextField layoutX="675.0" layoutY="110.0" prefHeight="39.0" prefWidth="196.0" promptText="salary" />
+      <Label layoutX="16.0" layoutY="19.0" prefHeight="75.0" prefWidth="864.0" text="Custormer Form" textAlignment="CENTER">
+         <font>
+            <Font name="Bookman Old Style Bold" size="24.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
